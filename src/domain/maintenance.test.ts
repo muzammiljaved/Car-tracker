@@ -11,7 +11,11 @@ import type { ScheduleItem, ServiceRecord } from './schemas';
 
 // Real data from the repo: the owner's Elantra on 2026-12-01 at 27,113 mi.
 const { vehicle, model, seedHistory } = getVehicleConfig('my-elantra');
-const schedule = applyOverrides(model.schedule.items, vehicle.scheduleOverrides);
+const schedule = applyOverrides(
+  model.schedule.items,
+  vehicle.scheduleOverrides,
+  vehicle.assumedCoverage,
+);
 const ctx: MaintenanceContext = {
   currentMileage: 27113,
   today: '2026-12-01',
@@ -29,10 +33,17 @@ describe('maintenance status for the seeded Elantra', () => {
     expect(s.milesLeft).toBe(-3113);
   });
 
-  it('flags the never-logged intercooler hose check (first due at 5,000 mi)', () => {
+  it('counts the dealer multi-point inspection as an (assumed) intercooler hose check', () => {
     const s = statusOf('intercooler-hose');
-    expect(s.state).toBe('overdue');
-    expect(s.dueAtMi).toBe(5000);
+    expect(s.lastDone).toEqual({ date: '2026-11-04', mileage: 26750, assumed: true });
+    expect(s.dueAtMi).toBe(46750);
+    expect(s.state).toBe('ok');
+    expect(s.item.assumptionNote).toMatch(/assumed covered by dealer inspection/i);
+  });
+
+  it('marks factory-listed coverage as confirmed, not assumed', () => {
+    expect(statusOf('inspections-8k').lastDone?.assumed).toBe(false);
+    expect(statusOf('inspections-16k').lastDone?.assumed).toBe(true);
   });
 
   it('shows the cabin filter as due soon (last done DIY at 14,212 mi)', () => {
@@ -63,7 +74,7 @@ describe('maintenance status for the seeded Elantra', () => {
 
   it('sorts the most urgent items first', () => {
     const states = getMaintenanceStatuses(schedule, seedHistory, ctx).map((s) => s.state);
-    expect(states.slice(0, 2)).toEqual(['overdue', 'overdue']);
+    expect(states[0]).toBe('overdue');
     expect(states.at(-1)).toBe('unscheduled');
     const order = { overdue: 0, 'due-soon': 1, ok: 2, unscheduled: 3 };
     const ranks = states.map((s) => order[s]);
@@ -99,7 +110,27 @@ describe('interval rules', () => {
       record('oil-change', '2026-11-04', 26750),
       record('oil-change', '2026-03-09', 6852),
     ]);
-    expect(last?.mileage).toBe(26750);
+    expect(last?.record.mileage).toBe(26750);
+  });
+
+  it('prefers a confirmed record over an assumed one from the same visit', () => {
+    const item: ScheduleItem = {
+      id: 'hose',
+      name: 'Hose',
+      action: 'inspect',
+      intervalMi: 20000,
+      completedBy: ['intercooler-hose-inspection'],
+      assumedCompletedBy: ['multi-point-inspection'],
+    };
+    const visit = [
+      record('multi-point-inspection', '2026-11-04', 26750),
+      record('intercooler-hose-inspection', '2026-11-04', 26750),
+    ];
+    expect(findLastDone(item, visit)?.assumed).toBe(false);
+    expect(findLastDone(item, [...visit].reverse())?.assumed).toBe(false);
+    // A later assumed record still wins over an older confirmed one.
+    const later = [...visit, record('multi-point-inspection', '2027-05-01', 34000)];
+    expect(findLastDone(item, later)).toMatchObject({ assumed: true, record: { mileage: 34000 } });
   });
 
   it('lets owner overrides replace factory intervals', () => {

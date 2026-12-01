@@ -93,6 +93,13 @@ export const scheduleItemSchema = z.object({
   /** Logging any of these service types counts as doing this item. */
   completedBy: z.array(serviceTypeId),
   notes: z.string().optional(),
+  /**
+   * Service types the *owner* assumes also cover this item (e.g. a dealer
+   * multi-point inspection probably includes a hose check, but the invoice
+   * doesn't itemize it). Filled in from the vehicle's `assumedCoverage`.
+   */
+  assumedCompletedBy: z.array(serviceTypeId).optional(),
+  assumptionNote: z.string().optional(),
 });
 export type ScheduleItem = z.infer<typeof scheduleItemSchema>;
 
@@ -115,6 +122,13 @@ export const scheduleOverrideSchema = scheduleItemSchema
   })
   .partial();
 export type ScheduleOverride = z.infer<typeof scheduleOverrideSchema>;
+
+/** "I assume these services also took care of this item", with the reason shown in the UI. */
+export const assumedCoverageSchema = z.object({
+  serviceTypes: z.array(serviceTypeId).min(1),
+  note: z.string(),
+});
+export type AssumedCoverage = z.infer<typeof assumedCoverageSchema>;
 
 // ---------------------------------------------------------------------------
 // Vehicle: one specific car that someone owns.
@@ -143,6 +157,8 @@ export const vehicleSchema = z.object({
     .optional(),
   /** The owner's own intervals, keyed by schedule item id. */
   scheduleOverrides: z.record(scheduleOverrideSchema),
+  /** Items the owner counts as done by other services, keyed by schedule item id. */
+  assumedCoverage: z.record(assumedCoverageSchema).default({}),
   /** Path to a .glb model in /public, or null to use the built-in 3D shape. */
   model3d: z.object({ glbUrl: z.string().nullable() }),
   notes: z.array(vehicleNoteSchema),

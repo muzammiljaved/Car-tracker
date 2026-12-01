@@ -39,7 +39,7 @@ const historyFiles: JsonFiles = import.meta.glob('./vehicles/*/service-history.j
 });
 
 /** Validate one file and fail loudly with the file path if it doesn't match. */
-function parse<T>(schema: z.ZodType<T>, data: unknown, path: string): T {
+function parse<S extends z.ZodTypeAny>(schema: S, data: unknown, path: string): z.output<S> {
   const result = schema.safeParse(data);
   if (!result.success) {
     throw new Error(`Invalid car config in ${path}:\n${result.error.toString()}`);
@@ -94,8 +94,12 @@ function loadVehicles(models: Map<string, CarModelConfig>): VehicleConfig[] {
     );
 
     const knownItems = new Set(model.schedule.items.map((item) => item.id));
-    for (const itemId of Object.keys(vehicle.scheduleOverrides)) {
-      if (!knownItems.has(itemId)) throw new Error(`${path} overrides unknown item "${itemId}"`);
+    const referencedItems = [
+      ...Object.keys(vehicle.scheduleOverrides),
+      ...Object.keys(vehicle.assumedCoverage),
+    ];
+    for (const itemId of referencedItems) {
+      if (!knownItems.has(itemId)) throw new Error(`${path} refers to unknown item "${itemId}"`);
     }
     return { vehicle, model, seedHistory };
   });

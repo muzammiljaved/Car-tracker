@@ -13,6 +13,16 @@
   "scheduleOverrides": {
     "oil-change": { "remindAtMi": 7000, "intervalMi": 7500 }
   },
+  "assumedCoverage": {
+    "intercooler-hose": {
+      "serviceTypes": ["multi-point-inspection"],
+      "note": "Assumed covered by dealer inspection (not itemized on the invoice)."
+    },
+    "inspections-16k": {
+      "serviceTypes": ["multi-point-inspection"],
+      "note": "Assumed covered by dealer inspection (not itemized on the invoice)."
+    }
+  },
   "model3d": { "glbUrl": null },
   "notes": [
     {
@@ -25,7 +35,7 @@
     },
     {
       "kind": "ask-dealer",
-      "text": "The intercooler in/out hose inspection is not listed on any invoice."
+      "text": "The intercooler hose inspection isn't itemized on any invoice. It's assumed to be part of the multi-point inspection. Confirm."
     },
     {
       "kind": "ask-dealer",

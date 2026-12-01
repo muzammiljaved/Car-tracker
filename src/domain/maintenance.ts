@@ -5,7 +5,7 @@
  * no clock (today's date is passed in). That makes them easy to unit test.
  */
 import { addDays, addMonths, daysBetween, monthStart } from './dates';
-import type { ScheduleItem, ScheduleOverride, ServiceRecord } from './schemas';
+import type { AssumedCoverage, ScheduleItem, ScheduleOverride, ServiceRecord } from './schemas';
 
 /** Share of an interval after which an item counts as "due soon" (when no custom reminder). */
 export const DEFAULT_REMIND_FRACTION = 0.8;
@@ -23,8 +23,12 @@ export interface MaintenanceContext {
 export interface ItemStatus {
   item: ScheduleItem;
   state: DueState;
-  /** Most recent matching service, or null if never logged. */
-  lastDone: { date: string; mileage: number } | null;
+  /**
+   * Most recent matching service, or null if never logged.
+   * `assumed` is true when it only counts because of the owner's assumption
+   * (e.g. "assumed covered by dealer inspection").
+   */
+  lastDone: { date: string; mileage: number; assumed: boolean } | null;
   dueAtMi: number | null;
   /** Negative = overdue by that many miles. */
   milesLeft: number | null;
@@ -35,25 +39,55 @@ export interface ItemStatus {
   trigger: 'mileage' | 'time' | null;
 }
 
-/** Merge the owner's custom intervals over the factory schedule. */
+/**
+ * Build the owner's effective schedule: their custom intervals merged over the
+ * factory ones, plus any "assumed covered by" rules.
+ */
 export function applyOverrides(
   items: ScheduleItem[],
   overrides: Record<string, ScheduleOverride>,
+  assumedCoverage: Record<string, AssumedCoverage> = {},
 ): ScheduleItem[] {
-  return items.map((item) => ({ ...item, ...overrides[item.id] }));
+  return items.map((item) => {
+    const assumed = assumedCoverage[item.id];
+    return {
+      ...item,
+      ...overrides[item.id],
+      ...(assumed && {
+        assumedCompletedBy: assumed.serviceTypes,
+        assumptionNote: assumed.note,
+      }),
+    };
+  });
 }
 
-/** The most recent service record that counts as doing this item. */
-export function findLastDone(item: ScheduleItem, records: ServiceRecord[]): ServiceRecord | null {
-  let latest: ServiceRecord | null = null;
+/** Is `a` a later service than `b`? (date first, mileage breaks ties) */
+const isLater = (a: ServiceRecord, b: ServiceRecord) =>
+  a.date > b.date || (a.date === b.date && a.mileage > b.mileage);
+
+/**
+ * The most recent service that counts as doing this item. A confirmed record
+ * (e.g. an actual hose inspection) beats an assumed one from the same visit.
+ */
+export function findLastDone(
+  item: ScheduleItem,
+  records: ServiceRecord[],
+): { record: ServiceRecord; assumed: boolean } | null {
+  let latest: { record: ServiceRecord; assumed: boolean } | null = null;
   for (const record of records) {
-    if (!item.completedBy.includes(record.type)) continue;
-    if (
-      !latest ||
-      record.date > latest.date ||
-      (record.date === latest.date && record.mileage > latest.mileage)
-    ) {
-      latest = record;
+    const confirmed = item.completedBy.includes(record.type);
+    const assumed = !confirmed && (item.assumedCompletedBy ?? []).includes(record.type);
+    if (!confirmed && !assumed) continue;
+
+    const sameVisitButConfirmed =
+      latest !== null &&
+      latest.assumed &&
+      confirmed &&
+      record.date === latest.record.date &&
+      record.mileage === latest.record.mileage;
+
+    if (!latest || isLater(record, latest.record) || sameVisitButConfirmed) {
+      latest = { record, assumed };
     }
   }
   return latest;
@@ -67,7 +101,9 @@ export function getItemStatus(
   ctx: MaintenanceContext,
 ): ItemStatus {
   const last = findLastDone(item, records);
-  const lastDone = last ? { date: last.date, mileage: last.mileage } : null;
+  const lastDone = last
+    ? { date: last.record.date, mileage: last.record.mileage, assumed: last.assumed }
+    : null;
 
   // Starting point: the last service, or the car's delivery if never done.
   const baseMi = lastDone?.mileage ?? 0;

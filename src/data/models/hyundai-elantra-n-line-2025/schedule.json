@@ -80,7 +80,7 @@
       "action": "inspect",
       "intervalMi": 16000,
       "intervalMonths": 24,
-      "completedBy": ["multi-point-inspection"],
+      "completedBy": [],
       "notes": "Driveshaft, fuel lines / cap / tank, parking brake."
     },
     {
