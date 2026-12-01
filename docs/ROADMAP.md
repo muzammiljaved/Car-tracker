@@ -111,10 +111,10 @@ with its node names, and set `model3d.glbUrl` on the vehicle. No component chang
 
 ### Groundwork done in earlier steps
 
-| Step | Groundwork                                                                            |
-| ---- | ------------------------------------------------------------------------------------- |
-| 5    | Simple car built from named, hinged parts; camera controls in one component           |
-| 6    | Wishlist schema includes `status`, `installedDate`, `photoUrl`, `placement`, `effect` |
+| Step | Groundwork                                                                                                           |
+| ---- | -------------------------------------------------------------------------------------------------------------------- |
+| 5 ✅ | Simple car built from named, hinged parts (hood, trunk, 4 doors) with an `open` prop; camera controls in `CarViewer` |
+| 6    | Wishlist schema includes `status`, `installedDate`, `photoUrl`, `placement`, `effect`                                |
 
 ### Likely libraries
 
