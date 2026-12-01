@@ -8,8 +8,8 @@
 | 2    | Car config files, data schemas, due/overdue calculator + tests                        | ✅ Done |
 | 3    | Storage layer (repository pattern over localStorage)                                  | ✅ Done |
 | 4    | Maintenance page: service log, due list, editable intervals, invoice review form (UI) | ✅ Done |
-| 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           | Next    |
-| 6    | Wishlist: grouped items, bought checkbox, running totals                              |         |
+| 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           | ✅ Done |
+| 6    | Wishlist: grouped items, bought checkbox, running totals                              | Next    |
 | 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  |         |
 | 8    | Finances: expense log, week/month/year totals, charts                                 |         |
 | 9    | **Interactive 3D garage** (below)                                                     | Planned |
