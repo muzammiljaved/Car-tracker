@@ -5,7 +5,7 @@
 import { useCallback, useMemo } from 'react';
 import { todayIso } from '@/domain/dates';
 import { applyOverrides, getMaintenanceStatuses } from '@/domain/maintenance';
-import { getCurrentMileage } from '@/domain/mileage';
+import { estimateMilesPerDay, getCurrentMileage } from '@/domain/mileage';
 import type { ScheduleOverride } from '@/domain/schemas';
 import { useVehicleContext } from '@/state/vehicleContext';
 import { useCollection, useDocument } from './useStore';
@@ -51,6 +51,12 @@ export function useMileage() {
     [readings.data, services.data],
   );
 
+  /** Average miles per day recently, for "due around <date>" estimates. */
+  const milesPerDay = useMemo(
+    () => estimateMilesPerDay([...(readings.data ?? []), ...(services.data ?? [])]),
+    [readings.data, services.data],
+  );
+
   const addReading = useCallback(
     (mileage: number, date: string = todayIso()) => stores.mileage.add({ mileage, date }),
     [stores.mileage],
@@ -58,6 +64,7 @@ export function useMileage() {
 
   return {
     current,
+    milesPerDay,
     readings: readings.data ?? [],
     loading: readings.loading || services.loading,
     error: readings.error ?? services.error,
