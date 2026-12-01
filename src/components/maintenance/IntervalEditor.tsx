@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import type { ScheduleItem, ScheduleOverride } from '@/domain/schemas';
-import { parseWholeNumber } from './parse';
+import { parseWholeNumber } from '@/domain/parse';
 
 interface IntervalEditorProps {
   /** The item as it is now (factory + any of the owner's changes). */

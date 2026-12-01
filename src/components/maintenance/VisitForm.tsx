@@ -6,7 +6,7 @@ import { todayIso } from '@/domain/dates';
 import { SERVICE_TYPES, isoDate, type ServiceTypeId, type VisitDraft } from '@/domain/schemas';
 import { checkVisit, visitToRecords } from '@/domain/visit';
 import { useMileage, useRecommendations, useServiceLog } from '@/hooks/useVehicleData';
-import { parseMoney, parseWholeNumber } from './parse';
+import { parseMoney, parseWholeNumber } from '@/domain/parse';
 import { WarningList } from './WarningList';
 
 const SERVICE_OPTIONS = Object.entries(SERVICE_TYPES) as [ServiceTypeId, string][];

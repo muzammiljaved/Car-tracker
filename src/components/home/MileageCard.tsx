@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { formatDate, formatMiles } from '@/domain/format';
 import { BIG_JUMP_MILES, checkMileageEntry, type MileageEntryWarning } from '@/domain/mileage';
-import { parseWholeNumber } from '@/components/maintenance/parse';
+import { parseWholeNumber } from '@/domain/parse';
 import { useMileage } from '@/hooks/useVehicleData';
 
 /** Shows the current odometer reading and lets the owner enter a new one. */

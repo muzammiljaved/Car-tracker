@@ -6,7 +6,7 @@ import { todayIso } from '@/domain/dates';
 import { SERVICE_TYPES, isoDate, type ServiceRecord, type ServiceTypeId } from '@/domain/schemas';
 import { checkVisit } from '@/domain/visit';
 import { useMileage, useServiceLog } from '@/hooks/useVehicleData';
-import { parseMoney, parseWholeNumber } from './parse';
+import { parseMoney, parseWholeNumber } from '@/domain/parse';
 import { WarningList } from './WarningList';
 
 interface EditRecordModalProps {
