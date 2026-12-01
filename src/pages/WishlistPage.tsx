@@ -4,17 +4,35 @@ import { Card } from '@/components/ui/Card';
 import { WishlistItemForm } from '@/components/wishlist/WishlistItemForm';
 import { WishlistItemRow } from '@/components/wishlist/WishlistItemRow';
 import { WishlistTotals } from '@/components/wishlist/WishlistTotals';
+import { ModAdvisor } from '@/components/wishlist/ModAdvisor';
+import type { AdvisorAnswer } from '@/domain/aiContract';
+import { formatGain, formatUsd, formatUsdRange } from '@/domain/format';
 import { sampleWishlist } from '@/data';
 import { todayIso } from '@/domain/dates';
-import { formatUsd } from '@/domain/format';
 import { WISHLIST_CATEGORIES, type WishlistCategory, type WishlistItem } from '@/domain/schemas';
 import { sortForDisplay, toggleBought, totalsByCategory, wishlistTotals } from '@/domain/wishlist';
-import { useWishlist } from '@/hooks/useVehicleData';
+import { useVehicle, useWishlist } from '@/hooks/useVehicleData';
 
 type Dialog =
   | { kind: 'none' }
-  | { kind: 'add'; category: WishlistCategory }
+  | { kind: 'add'; category: WishlistCategory; prefill?: AdvisorPrefill }
   | { kind: 'edit'; item: WishlistItem };
+
+type AdvisorPrefill = Pick<WishlistItem, 'name' | 'category' | 'priceUsd' | 'notes'>;
+
+/** Turns an advisor answer into starting values for a new wishlist item. */
+function prefillFromAnswer(answer: AdvisorAnswer): AdvisorPrefill {
+  const parts = [
+    answer.horsepowerGain && `${formatGain(answer.horsepowerGain, 'hp')}`,
+    answer.costUsd && `cost ${formatUsdRange(answer.costUsd)}`,
+  ].filter(Boolean);
+  return {
+    name: answer.partName,
+    category: answer.category,
+    priceUsd: answer.costUsd ? Math.round((answer.costUsd.min + answer.costUsd.max) / 2) : 0,
+    notes: `AI estimate: ${parts.join(', ') || 'see advisor'}. Price is a midpoint guess.`,
+  };
+}
 
 const CATEGORY_ICON: Record<WishlistCategory, string> = {
   cosmetics: '✨',
@@ -24,6 +42,8 @@ const CATEGORY_ICON: Record<WishlistCategory, string> = {
 
 export default function WishlistPage() {
   const wishlist = useWishlist();
+  const { model } = useVehicle();
+  const ownedMods = wishlist.items.filter((i) => i.status !== 'wishlist').map((i) => i.name);
   const [dialog, setDialog] = useState<Dialog>({ kind: 'none' });
   const close = () => setDialog({ kind: 'none' });
 
@@ -69,6 +89,17 @@ export default function WishlistPage() {
       ) : (
         <>
           <WishlistTotals totals={totals} />
+          <ModAdvisor
+            specs={model.specs}
+            ownedMods={ownedMods}
+            onAddToWishlist={(answer) =>
+              setDialog({
+                kind: 'add',
+                category: answer.category,
+                prefill: prefillFromAnswer(answer),
+              })
+            }
+          />
 
           {categories.map(([category, label]) => {
             const items = sortForDisplay(wishlist.items.filter((i) => i.category === category));
@@ -119,6 +150,7 @@ export default function WishlistPage() {
       {dialog.kind === 'add' && (
         <WishlistItemForm
           defaultCategory={dialog.category}
+          prefill={dialog.prefill}
           onSave={async (draft) => {
             await wishlist.add(draft);
           }}

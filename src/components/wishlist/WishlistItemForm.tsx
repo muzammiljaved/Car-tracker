@@ -19,6 +19,8 @@ interface WishlistItemFormProps {
   /** Existing item to edit, or undefined to add a new one. */
   item?: WishlistItem;
   defaultCategory?: WishlistCategory;
+  /** Starting values for a new item, e.g. from a mod advisor answer. */
+  prefill?: Partial<Pick<WishlistItem, 'name' | 'category' | 'priceUsd' | 'notes'>>;
   onSave: (draft: Draft) => Promise<void>;
   onDelete?: () => Promise<void>;
   onClose: () => void;
@@ -27,15 +29,20 @@ interface WishlistItemFormProps {
 export function WishlistItemForm({
   item,
   defaultCategory = 'cosmetics',
+  prefill,
   onSave,
   onDelete,
   onClose,
 }: WishlistItemFormProps) {
-  const [name, setName] = useState(item?.name ?? '');
-  const [category, setCategory] = useState<WishlistCategory>(item?.category ?? defaultCategory);
-  const [price, setPrice] = useState(item ? String(item.priceUsd) : '');
+  const [name, setName] = useState(item?.name ?? prefill?.name ?? '');
+  const [category, setCategory] = useState<WishlistCategory>(
+    item?.category ?? prefill?.category ?? defaultCategory,
+  );
+  const [price, setPrice] = useState(
+    item ? String(item.priceUsd) : prefill?.priceUsd !== undefined ? String(prefill.priceUsd) : '',
+  );
   const [url, setUrl] = useState(item?.url ?? '');
-  const [notes, setNotes] = useState(item?.notes ?? '');
+  const [notes, setNotes] = useState(item?.notes ?? prefill?.notes ?? '');
   const [status, setStatus] = useState<WishlistItem['status']>(item?.status ?? 'wishlist');
   const [boughtDate, setBoughtDate] = useState(item?.boughtDate ?? '');
   const [installedDate, setInstalledDate] = useState(item?.installedDate ?? '');

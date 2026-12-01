@@ -15,6 +15,7 @@ describe('format', () => {
     expect(formatGain({ min: 8, max: 8 }, 'hp')).toBe('+8 hp');
     expect(formatGain({ min: 0, max: 0 }, 'hp')).toBe('No change');
     expect(formatGain({ min: -3, max: 5 }, 'lb-ft')).toBe('−3 to +5 lb-ft');
+    expect(formatGain({ min: 0, max: 5 }, 'lb-ft')).toBe('up to +5 lb-ft');
     expect(formatUsdRange({ min: 500, max: 1200 })).toBe('$500–$1,200');
   });
 });

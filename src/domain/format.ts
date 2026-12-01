@@ -33,6 +33,7 @@ export function formatGain(range: { min: number; max: number }, unit: string): s
   const { min, max } = range;
   if (Math.round(min) === 0 && Math.round(max) === 0) return 'No change';
   if (Math.round(min) === Math.round(max)) return `${fmt(min)} ${unit}`;
+  if (Math.round(min) === 0 && max > 0) return `up to +${Math.round(max)} ${unit}`;
   if (min >= 0) return `+${Math.round(min)}–${Math.round(max)} ${unit}`;
   return `${fmt(min)} to ${fmt(max)} ${unit}`;
 }
