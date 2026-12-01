@@ -28,6 +28,19 @@ export function useServiceLog() {
   };
 }
 
+export function useRecommendations() {
+  const { recommendations } = useVehicleContext().stores;
+  const { data, loading, error } = useCollection(recommendations);
+  return {
+    recommendations: data ?? [],
+    loading,
+    error,
+    add: recommendations.add,
+    update: recommendations.update,
+    remove: recommendations.remove,
+  };
+}
+
 export function useMileage() {
   const { stores } = useVehicleContext();
   const readings = useCollection(stores.mileage);

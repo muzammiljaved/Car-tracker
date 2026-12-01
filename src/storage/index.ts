@@ -8,9 +8,11 @@ import { z } from 'zod';
 import type { VehicleConfig } from '@/data';
 import {
   mileageReadingSchema,
+  recommendationSchema,
   scheduleOverrideSchema,
   serviceRecordSchema,
   type MileageReading,
+  type Recommendation,
   type ScheduleOverride,
   type ServiceRecord,
 } from '@/domain/schemas';
@@ -20,6 +22,7 @@ import type { Collection, DocumentStore } from './repository';
 export interface VehicleStores {
   services: Collection<ServiceRecord>;
   mileage: Collection<MileageReading>;
+  recommendations: Collection<Recommendation>;
   scheduleOverrides: DocumentStore<Record<string, ScheduleOverride>>;
 }
 
@@ -49,6 +52,12 @@ export function createVehicleStores(
         },
       ],
       label: 'Mileage reading',
+    }),
+    recommendations: createLocalCollection({
+      storage,
+      key: key('recommendations'),
+      schema: recommendationSchema,
+      label: 'Recommendation',
     }),
     scheduleOverrides: createLocalDocument({
       storage,

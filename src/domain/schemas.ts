@@ -192,3 +192,41 @@ export const mileageReadingSchema = z.object({
   mileage: miles,
 });
 export type MileageReading = z.infer<typeof mileageReadingSchema>;
+
+// ---------------------------------------------------------------------------
+// Recommendations ("recommended but not performed" on an invoice)
+// ---------------------------------------------------------------------------
+
+export const recommendationSchema = z.object({
+  id: z.string(),
+  date: isoDate,
+  mileage: miles,
+  description: z.string().trim().min(1),
+  serviceType: serviceTypeId.optional(),
+  status: z.enum(['open', 'done', 'dismissed']),
+});
+export type Recommendation = z.infer<typeof recommendationSchema>;
+
+// ---------------------------------------------------------------------------
+// Visit draft: what the "Log a visit" form edits before saving.
+// Filled in by hand, or (step 7) pre-filled by AI from an invoice photo.
+// Deliberately has no fields for names, addresses, phone numbers or VINs.
+// ---------------------------------------------------------------------------
+
+export const visitServiceLineSchema = z.object({
+  type: serviceTypeId,
+  costUsd: z.number().nonnegative().nullable(),
+  notes: z.string().optional(),
+});
+export type VisitServiceLine = z.infer<typeof visitServiceLineSchema>;
+
+export const visitDraftSchema = z.object({
+  date: isoDate,
+  mileage: miles,
+  provider: serviceRecordSchema.shape.provider,
+  services: z.array(visitServiceLineSchema).min(1, 'Add at least one service'),
+  recommendations: z.array(
+    z.object({ description: z.string().trim().min(1), serviceType: serviceTypeId.optional() }),
+  ),
+});
+export type VisitDraft = z.infer<typeof visitDraftSchema>;
