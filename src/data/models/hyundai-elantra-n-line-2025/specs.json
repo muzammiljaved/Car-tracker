@@ -1,0 +1,23 @@
+{
+  "id": "hyundai-elantra-n-line-2025",
+  "year": 2025,
+  "make": "Hyundai",
+  "model": "Elantra",
+  "trim": "N Line",
+  "engine": {
+    "name": "Smartstream G1.6 T-GDi",
+    "displacementL": 1.6,
+    "aspiration": "turbocharged",
+    "horsepower": 201,
+    "horsepowerRpm": 6000,
+    "torqueLbFt": 195,
+    "torqueRpm": "1,500-4,500"
+  },
+  "transmission": "7-speed dual-clutch (DCT)",
+  "drivetrain": "FWD",
+  "curbWeightLb": 3020,
+  "specSources": [
+    "https://www.kbb.com/hyundai/elantra/2025/specs",
+    "https://www.edmunds.com/hyundai/elantra/2025/st-402045781/features-specs"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "modelId": "hyundai-elantra-n-line-2025",
+  "name": "Normal maintenance schedule",
+  "source": "Owner's manual, chapter 9",
+  "items": [
+    {
+      "id": "oil-change",
+      "name": "Oil change & filter",
+      "action": "replace",
+      "intervalMi": 8000,
+      "intervalMonths": 12,
+      "completedBy": ["oil-change"],
+      "notes": "Full synthetic, API SN PLUS or better."
+    },
+    {
+      "id": "tire-rotation",
+      "name": "Tire rotation",
+      "action": "rotate",
+      "intervalMi": 8000,
+      "intervalMonths": 12,
+      "completedBy": ["tire-rotation"],
+      "notes": "Usually done with the oil change."
+    },
+    {
+      "id": "fuel-additive",
+      "name": "Fuel additive",
+      "action": "add",
+      "intervalMi": 8000,
+      "intervalMonths": 12,
+      "completedBy": ["fuel-additive"],
+      "notes": "Only needed if you don't use TOP TIER gasoline."
+    },
+    {
+      "id": "engine-air-filter",
+      "name": "Engine air filter",
+      "action": "replace",
+      "intervalMi": 24000,
+      "intervalMonths": 36,
+      "completedBy": ["engine-air-filter"],
+      "notes": "Inspect at 8,000 and 16,000 mi, replace at 24,000 mi."
+    },
+    {
+      "id": "cabin-air-filter",
+      "name": "Cabin air filter",
+      "action": "replace",
+      "intervalMi": 16000,
+      "intervalMonths": 24,
+      "completedBy": ["cabin-air-filter"]
+    },
+    {
+      "id": "intercooler-hose",
+      "name": "Intercooler in/out hose",
+      "action": "inspect",
+      "firstAtMi": 5000,
+      "intervalMi": 20000,
+      "intervalMonths": 24,
+      "completedBy": ["intercooler-hose-inspection"],
+      "notes": "First inspection at 5,000 mi, then every 20,000 mi."
+    },
+    {
+      "id": "inspections-8k",
+      "name": "8k inspections",
+      "action": "inspect",
+      "intervalMi": 8000,
+      "intervalMonths": 12,
+      "completedBy": ["multi-point-inspection"],
+      "notes": "Battery, brakes, steering, suspension, A/C, exhaust."
+    },
+    {
+      "id": "brake-fluid-check",
+      "name": "Brake fluid check",
+      "action": "inspect",
+      "intervalMi": 8000,
+      "intervalMonths": 12,
+      "completedBy": ["multi-point-inspection", "brake-fluid"]
+    },
+    {
+      "id": "inspections-16k",
+      "name": "16k inspections",
+      "action": "inspect",
+      "intervalMi": 16000,
+      "intervalMonths": 24,
+      "completedBy": ["multi-point-inspection"],
+      "notes": "Driveshaft, fuel lines / cap / tank, parking brake."
+    },
+    {
+      "id": "spark-plugs",
+      "name": "Spark plugs",
+      "action": "replace",
+      "intervalMi": 48000,
+      "completedBy": ["spark-plugs"]
+    },
+    {
+      "id": "brake-fluid",
+      "name": "Brake fluid",
+      "action": "replace",
+      "intervalMi": 48000,
+      "intervalMonths": 48,
+      "completedBy": ["brake-fluid"]
+    },
+    {
+      "id": "drive-belts",
+      "name": "Drive belts",
+      "action": "inspect",
+      "firstAtMi": 48000,
+      "firstAtMonths": 72,
+      "intervalMi": 8000,
+      "completedBy": ["drive-belt-inspection"],
+      "notes": "First check at 48,000 mi, then every 8,000 mi."
+    },
+    {
+      "id": "coolant",
+      "name": "Engine coolant",
+      "action": "replace",
+      "firstAtMi": 120000,
+      "firstAtMonths": 120,
+      "intervalMi": 24000,
+      "completedBy": ["coolant"],
+      "notes": "First change at 120,000 mi, then every 24,000 mi."
+    },
+    {
+      "id": "dct-fluid",
+      "name": "DCT transmission fluid",
+      "action": "none",
+      "completedBy": [],
+      "notes": "No service needed on the normal schedule."
+    },
+    {
+      "id": "fuel-filter",
+      "name": "Fuel filter",
+      "action": "none",
+      "completedBy": [],
+      "notes": "Maintenance-free. Replace only if there are problems."
+    }
+  ]
+}

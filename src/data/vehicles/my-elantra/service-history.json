@@ -1,0 +1,120 @@
+[
+  {
+    "id": "seed-2026-03-09-oil-change",
+    "date": "2026-03-09",
+    "mileage": 6852,
+    "type": "oil-change",
+    "provider": "dealer",
+    "costUsd": 0,
+    "notes": "0W-20 full synthetic (Quaker State), 6 qt"
+  },
+  {
+    "id": "seed-2026-03-09-tire-rotation",
+    "date": "2026-03-09",
+    "mileage": 6852,
+    "type": "tire-rotation",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-03-09-multi-point-inspection",
+    "date": "2026-03-09",
+    "mileage": 6852,
+    "type": "multi-point-inspection",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-06-08-oil-change",
+    "date": "2026-06-08",
+    "mileage": 14212,
+    "type": "oil-change",
+    "provider": "dealer",
+    "costUsd": 0,
+    "notes": "0W-20 full synthetic (Quaker State), 5 qt"
+  },
+  {
+    "id": "seed-2026-06-08-tire-rotation",
+    "date": "2026-06-08",
+    "mileage": 14212,
+    "type": "tire-rotation",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-06-08-multi-point-inspection",
+    "date": "2026-06-08",
+    "mileage": 14212,
+    "type": "multi-point-inspection",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-06-08-cabin-air-filter",
+    "date": "2026-06-08",
+    "mileage": 14212,
+    "type": "cabin-air-filter",
+    "provider": "diy",
+    "costUsd": null,
+    "notes": "Replaced it myself around this date. Cost not recorded."
+  },
+  {
+    "id": "seed-2026-08-08-oil-change",
+    "date": "2026-08-08",
+    "mileage": 20029,
+    "type": "oil-change",
+    "provider": "dealer",
+    "costUsd": 0,
+    "notes": "0W-20 full synthetic (Quaker State), 5 qt"
+  },
+  {
+    "id": "seed-2026-08-08-tire-rotation",
+    "date": "2026-08-08",
+    "mileage": 20029,
+    "type": "tire-rotation",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-08-08-multi-point-inspection",
+    "date": "2026-08-08",
+    "mileage": 20029,
+    "type": "multi-point-inspection",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-11-04-oil-change",
+    "date": "2026-11-04",
+    "mileage": 26750,
+    "type": "oil-change",
+    "provider": "dealer",
+    "costUsd": 0,
+    "notes": "5W-20 full synthetic (Pennzoil), 5 qt. Different oil than before. The invoice printed 20,029 mi by mistake; real mileage was about 26,750."
+  },
+  {
+    "id": "seed-2026-11-04-tire-rotation",
+    "date": "2026-11-04",
+    "mileage": 26750,
+    "type": "tire-rotation",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-11-04-multi-point-inspection",
+    "date": "2026-11-04",
+    "mileage": 26750,
+    "type": "multi-point-inspection",
+    "provider": "dealer",
+    "costUsd": 0
+  },
+  {
+    "id": "seed-2026-11-04-fuel-additive",
+    "date": "2026-11-04",
+    "mileage": 26750,
+    "type": "fuel-additive",
+    "provider": "dealer",
+    "costUsd": 0,
+    "notes": "Wynns fuel system additive"
+  }
+]

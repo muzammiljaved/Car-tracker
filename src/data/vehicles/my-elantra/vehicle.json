@@ -1,0 +1,39 @@
+{
+  "id": "my-elantra",
+  "modelId": "hyundai-elantra-n-line-2025",
+  "nickname": "My Elantra N Line",
+  "color": { "name": "Silver", "hex": "#c3c7cc" },
+  "deliveredMonth": "2025-01",
+  "startingMileage": { "mileage": 27113, "asOf": "2026-11-29" },
+  "freeMaintenance": {
+    "untilMi": 36000,
+    "untilDate": "2028-01-01",
+    "covers": ["oil-change", "tire-rotation"]
+  },
+  "scheduleOverrides": {
+    "oil-change": { "remindAtMi": 7000, "intervalMi": 7500 }
+  },
+  "model3d": { "glbUrl": null },
+  "notes": [
+    {
+      "kind": "warning",
+      "text": "Still on the original factory tires and the tread is getting low. Measure the tread depth soon."
+    },
+    {
+      "kind": "ask-dealer",
+      "text": "The Nov 2026 oil change used 5W-20 instead of the 0W-20 used before. Ask why."
+    },
+    {
+      "kind": "ask-dealer",
+      "text": "The intercooler in/out hose inspection is not listed on any invoice."
+    },
+    {
+      "kind": "ask-dealer",
+      "text": "The 16k inspections (driveshaft, fuel lines, parking brake) are not itemized on invoices. Confirm the multi-point inspection covers them."
+    },
+    {
+      "kind": "info",
+      "text": "Owner's manual: never add additives to the engine oil."
+    }
+  ]
+}
