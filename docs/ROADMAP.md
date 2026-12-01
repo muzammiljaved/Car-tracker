@@ -2,20 +2,20 @@
 
 ## Build order
 
-| Step | Section                                                                               | Status            |
-| ---- | ------------------------------------------------------------------------------------- | ----------------- |
-| 1    | Project setup, app shell, phone layout                                                | ✅ Done           |
-| 2    | Car config files, data schemas, due/overdue calculator + tests                        | ✅ Done           |
-| 3    | Storage layer (repository pattern over localStorage)                                  | ✅ Done           |
-| 4    | Maintenance page: service log, due list, editable intervals, invoice review form (UI) | ✅ Done           |
-| 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           | ✅ Done           |
-| 6    | Wishlist: grouped items, bought checkbox, running totals                              | ✅ Done           |
-| 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  | Next              |
-| 8    | Finances: expense log, week/month/year totals, charts                                 |                   |
-| 9    | **Better 3D car**: smoother body, real proportions, studio lighting (below)           | Planned           |
-| 10   | **Interactive 3D garage**: open parts, camera buttons, mod hotspots (below)           | Planned           |
-| 11   | README with screenshots, deploy to Vercel                                             |                   |
-| 12   | **360° photo spin** of the real car, once the photos are taken (below)                | Waiting on photos |
+| Step | Section                                                                               | Status                           |
+| ---- | ------------------------------------------------------------------------------------- | -------------------------------- |
+| 1    | Project setup, app shell, phone layout                                                | ✅ Done                          |
+| 2    | Car config files, data schemas, due/overdue calculator + tests                        | ✅ Done                          |
+| 3    | Storage layer (repository pattern over localStorage)                                  | ✅ Done                          |
+| 4    | Maintenance page: service log, due list, editable intervals, invoice review form (UI) | ✅ Done                          |
+| 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           | ✅ Done                          |
+| 6    | Wishlist: grouped items, bought checkbox, running totals                              | ✅ Done                          |
+| 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  | ✅ Built (real-key test pending) |
+| 8    | Finances: expense log, week/month/year totals, charts                                 | Next                             |
+| 9    | **Better 3D car**: smoother body, real proportions, studio lighting (below)           | Planned                          |
+| 10   | **Interactive 3D garage**: open parts, camera buttons, mod hotspots (below)           | Planned                          |
+| 11   | README with screenshots, deploy to Vercel                                             |                                  |
+| 12   | **360° photo spin** of the real car, once the photos are taken (below)                | Waiting on photos                |
 
 Steps 9–10 start only once steps 3–8 work. They change how the car looks and
 feels but add no new kind of data, so the core features shouldn't wait on them.
