@@ -11,10 +11,12 @@ import {
   recommendationSchema,
   scheduleOverrideSchema,
   serviceRecordSchema,
+  wishlistItemSchema,
   type MileageReading,
   type Recommendation,
   type ScheduleOverride,
   type ServiceRecord,
+  type WishlistItem,
 } from '@/domain/schemas';
 import { createLocalCollection, createLocalDocument, type KeyValueStorage } from './localStorage';
 import type { Collection, DocumentStore } from './repository';
@@ -23,6 +25,7 @@ export interface VehicleStores {
   services: Collection<ServiceRecord>;
   mileage: Collection<MileageReading>;
   recommendations: Collection<Recommendation>;
+  wishlist: Collection<WishlistItem>;
   scheduleOverrides: DocumentStore<Record<string, ScheduleOverride>>;
 }
 
@@ -58,6 +61,12 @@ export function createVehicleStores(
       key: key('recommendations'),
       schema: recommendationSchema,
       label: 'Recommendation',
+    }),
+    wishlist: createLocalCollection({
+      storage,
+      key: key('wishlist'),
+      schema: wishlistItemSchema,
+      label: 'Wishlist item',
     }),
     scheduleOverrides: createLocalDocument({
       storage,

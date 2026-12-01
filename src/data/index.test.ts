@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { carModels, getVehicleConfig, vehicles } from '.';
+import { carModels, getVehicleConfig, sampleWishlist, vehicles } from '.';
 
 describe('car config files', () => {
   it('loads and validates every model and vehicle', () => {
@@ -19,5 +19,10 @@ describe('car config files', () => {
       const ids = seedHistory.map((r) => r.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+
+  it('loads valid sample wishlist items in every category', () => {
+    const categories = new Set(sampleWishlist.map((i) => i.category));
+    expect(categories).toEqual(new Set(['cosmetics', 'cleaning', 'performance']));
   });
 });

@@ -41,6 +41,19 @@ export function useRecommendations() {
   };
 }
 
+export function useWishlist() {
+  const { wishlist } = useVehicleContext().stores;
+  const { data, loading, error } = useCollection(wishlist);
+  return {
+    items: data ?? [],
+    loading,
+    error,
+    add: wishlist.add,
+    update: wishlist.update,
+    remove: wishlist.remove,
+  };
+}
+
 export function useMileage() {
   const { stores } = useVehicleContext();
   const readings = useCollection(stores.mileage);

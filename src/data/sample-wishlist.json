@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Starlight headliner kit",
+    "category": "cosmetics",
+    "priceUsd": 150,
+    "notes": "Sample item. Approximate price.",
+    "placement": "interior-roof",
+    "effect": { "kind": "starlight", "color": "#cfe0ff" }
+  },
+  {
+    "name": "Ambient interior lighting kit",
+    "category": "cosmetics",
+    "priceUsd": 60,
+    "notes": "Sample item. Approximate price.",
+    "placement": "interior-dash",
+    "effect": { "kind": "glow", "color": "#e11d48" }
+  },
+  {
+    "name": "Ceramic window tint",
+    "category": "cosmetics",
+    "priceUsd": 300,
+    "notes": "Sample item. Approximate price. Check local tint laws.",
+    "placement": "exterior-side"
+  },
+  {
+    "name": "Ceramic spray coating",
+    "category": "cleaning",
+    "priceUsd": 25,
+    "notes": "Sample item. Approximate price."
+  },
+  {
+    "name": "Microfiber towel set",
+    "category": "cleaning",
+    "priceUsd": 20,
+    "notes": "Sample item. Approximate price."
+  },
+  {
+    "name": "Foam cannon",
+    "category": "cleaning",
+    "priceUsd": 40,
+    "notes": "Sample item. Approximate price. Needs a pressure washer."
+  },
+  {
+    "name": "Cold air intake",
+    "category": "performance",
+    "priceUsd": 320,
+    "notes": "Sample item. Approximate price. Check fitment for the 1.6T.",
+    "placement": "engine-bay"
+  },
+  {
+    "name": "Cat-back exhaust",
+    "category": "performance",
+    "priceUsd": 750,
+    "notes": "Sample item. Approximate price. Ask the AI helper what it changes.",
+    "placement": "exterior-rear"
+  }
+]

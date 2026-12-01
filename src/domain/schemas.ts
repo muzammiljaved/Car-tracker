@@ -238,3 +238,63 @@ export const visitDraftSchema = z.object({
   ),
 });
 export type VisitDraft = z.infer<typeof visitDraftSchema>;
+
+// ---------------------------------------------------------------------------
+// Wishlist
+// ---------------------------------------------------------------------------
+
+/**
+ * A web link the user typed. Only http(s): `javascript:` URLs are valid URLs
+ * too, and rendering one as a link would let a click run code.
+ */
+export const webUrl = z
+  .string()
+  .trim()
+  .url('Enter a full link starting with https://')
+  .refine((value) => /^https?:\/\//i.test(value), 'Only http:// or https:// links are allowed');
+
+export const WISHLIST_CATEGORIES = {
+  cosmetics: 'Cosmetics',
+  cleaning: 'Cleaning',
+  performance: 'Performance',
+} as const;
+export type WishlistCategory = keyof typeof WISHLIST_CATEGORIES;
+
+/** Named spots on the car where a mod's 3D hotspot appears (step 9). */
+export const CAR_PLACEMENTS = {
+  'exterior-front': 'Front of car',
+  'exterior-rear': 'Rear of car',
+  'exterior-side': 'Side of car',
+  wheels: 'Wheels',
+  'engine-bay': 'Engine bay',
+  'interior-roof': 'Interior roof',
+  'interior-dash': 'Dashboard',
+  'interior-cabin': 'Cabin',
+  trunk: 'Trunk',
+} as const;
+export type CarPlacement = keyof typeof CAR_PLACEMENTS;
+
+export const wishlistItemSchema = z.object({
+  id: z.string(),
+  name: z.string().trim().min(1, 'Give it a name'),
+  category: z.enum(Object.keys(WISHLIST_CATEGORIES) as [WishlistCategory, ...WishlistCategory[]]),
+  priceUsd: z.number().nonnegative(),
+  url: webUrl.optional(),
+  notes: z.string().optional(),
+  /** wishlist -> bought -> installed. "Bought" on the checkbox means bought or installed. */
+  status: z.enum(['wishlist', 'bought', 'installed']),
+  /** Counted in Finances on this date. */
+  boughtDate: isoDate.optional(),
+  installedDate: isoDate.optional(),
+  createdDate: isoDate,
+  // --- For the interactive 3D garage (step 9) ---
+  photoUrl: webUrl.optional(),
+  placement: z.enum(Object.keys(CAR_PLACEMENTS) as [CarPlacement, ...CarPlacement[]]).optional(),
+  effect: z
+    .object({
+      kind: z.enum(['glow', 'starlight']),
+      color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    })
+    .optional(),
+});
+export type WishlistItem = z.infer<typeof wishlistItemSchema>;

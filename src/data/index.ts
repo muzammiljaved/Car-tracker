@@ -17,7 +17,10 @@ import {
   type MaintenanceSchedule,
   type ServiceRecord,
   type Vehicle,
+  type WishlistItem,
+  wishlistItemSchema,
 } from '@/domain/schemas';
+import sampleWishlistJson from './sample-wishlist.json';
 
 type JsonFiles = Record<string, unknown>;
 
@@ -116,3 +119,14 @@ export function getVehicleConfig(vehicleId: string): VehicleConfig {
 
 /** The car shown in the app. Only one for now; a car picker can come later. */
 export const DEFAULT_VEHICLE_ID = 'my-elantra';
+
+// ---------------------------------------------------------------------------
+// Sample wishlist: optional starter items the owner can load from the empty state.
+// ---------------------------------------------------------------------------
+
+/** Sample items without id/dates; the store and caller fill those in. */
+export const sampleWishlist: Omit<WishlistItem, 'id' | 'status' | 'createdDate'>[] = parse(
+  z.array(wishlistItemSchema.omit({ id: true, status: true, createdDate: true })),
+  sampleWishlistJson,
+  './sample-wishlist.json',
+);
