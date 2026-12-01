@@ -6,8 +6,8 @@
 | ---- | -------------------------------------------------------------- | ------- |
 | 1    | Project setup, app shell, phone layout                         | ✅ Done |
 | 2    | Car config files, data schemas, due/overdue calculator + tests | ✅ Done |
-| 3    | Storage layer (repository pattern over localStorage)           | Next    |
-| 4    | Maintenance page: service log, due list, editable intervals    |         |
+| 3    | Storage layer (repository pattern over localStorage)           | ✅ Done |
+| 4    | Maintenance page: service log, due list, editable intervals    | Next    |
 | 5    | Home page: 3D car, mileage input, due-soon / overdue panels    |         |
 | 6    | Wishlist: grouped items, bought checkbox, running totals       |         |
 | 7    | AI helper: serverless function + chat (estimates only)         |         |
