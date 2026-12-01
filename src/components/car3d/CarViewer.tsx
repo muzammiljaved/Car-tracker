@@ -77,7 +77,7 @@ export default function CarViewer({ color, glbUrl, glbRotationYDeg, open }: CarV
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: narrow ? [6.2, 2.4, 6.8] : [4.4, 1.8, 4.9], fov: 35 }}
+        camera={{ position: narrow ? [5.5, 2.1, 6.1] : [4.4, 1.8, 4.9], fov: 35 }}
         aria-label="3D model of the car. Drag to rotate, pinch or scroll to zoom."
         role="img"
       >
