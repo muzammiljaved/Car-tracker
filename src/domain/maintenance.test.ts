@@ -141,6 +141,25 @@ describe('interval rules', () => {
     expect(applyOverrides(items, {})[0].intervalMi).toBe(8000);
   });
 
+  it('treats null as "no limit" and a missing field as "keep factory"', () => {
+    const items: ScheduleItem[] = [
+      {
+        id: 'x',
+        name: 'X',
+        action: 'replace',
+        intervalMi: 8000,
+        intervalMonths: 12,
+        completedBy: ['other'],
+      },
+    ];
+    // Round-trip through JSON like localStorage does.
+    const saved = JSON.parse(JSON.stringify({ x: { intervalMonths: null, remindAtMi: 6000 } }));
+    const [merged] = applyOverrides(items, saved);
+    expect(merged.intervalMonths).toBeUndefined();
+    expect(merged.intervalMi).toBe(8000);
+    expect(merged.remindAtMi).toBe(6000);
+  });
+
   it('defaults "due soon" to 80% of the interval', () => {
     const item: ScheduleItem = {
       id: 'x',

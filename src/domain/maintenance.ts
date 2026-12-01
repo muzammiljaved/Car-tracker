@@ -49,10 +49,16 @@ export function applyOverrides(
   assumedCoverage: Record<string, AssumedCoverage> = {},
 ): ScheduleItem[] {
   return items.map((item) => {
+    const merged: ScheduleItem = { ...item };
+    for (const [key, value] of Object.entries(overrides[item.id] ?? {})) {
+      const field = key as keyof ScheduleOverride;
+      if (value === null)
+        delete merged[field]; // owner removed this limit
+      else if (value !== undefined) merged[field] = value;
+    }
     const assumed = assumedCoverage[item.id];
     return {
-      ...item,
-      ...overrides[item.id],
+      ...merged,
       ...(assumed && {
         assumedCompletedBy: assumed.serviceTypes,
         assumptionNote: assumed.note,

@@ -111,16 +111,20 @@ export const maintenanceScheduleSchema = z.object({
 });
 export type MaintenanceSchedule = z.infer<typeof maintenanceScheduleSchema>;
 
-/** The interval fields an owner is allowed to change for their own car. */
-export const scheduleOverrideSchema = scheduleItemSchema
-  .pick({
-    intervalMi: true,
-    intervalMonths: true,
-    firstAtMi: true,
-    firstAtMonths: true,
-    remindAtMi: true,
-  })
-  .partial();
+/**
+ * The interval fields an owner is allowed to change for their own car.
+ * A number replaces the factory value, `null` means "no limit of this kind",
+ * and a missing field keeps the factory value. (`null` is needed because
+ * JSON can't store `undefined`: it would silently vanish on save.)
+ */
+const overrideValue = positiveInt.nullable().optional();
+export const scheduleOverrideSchema = z.object({
+  intervalMi: overrideValue,
+  intervalMonths: overrideValue,
+  firstAtMi: overrideValue,
+  firstAtMonths: overrideValue,
+  remindAtMi: overrideValue,
+});
 export type ScheduleOverride = z.infer<typeof scheduleOverrideSchema>;
 
 /** "I assume these services also took care of this item", with the reason shown in the UI. */
