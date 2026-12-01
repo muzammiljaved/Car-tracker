@@ -26,3 +26,20 @@ export function formatUsd(amount: number | null): string {
 
 /** "2026-11-04" -> "Nov 4, 2026" */
 export const formatDate = (iso: string) => dateFormat.format(parseIsoDate(iso));
+
+/** {min: 5, max: 10} -> "+5–10 hp"; {min: 0, max: 0} -> "No change"; negatives keep their sign. */
+export function formatGain(range: { min: number; max: number }, unit: string): string {
+  const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(Math.round(n))}`;
+  const { min, max } = range;
+  if (Math.round(min) === 0 && Math.round(max) === 0) return 'No change';
+  if (Math.round(min) === Math.round(max)) return `${fmt(min)} ${unit}`;
+  if (min >= 0) return `+${Math.round(min)}–${Math.round(max)} ${unit}`;
+  return `${fmt(min)} to ${fmt(max)} ${unit}`;
+}
+
+/** {min: 500, max: 1200} -> "$500–$1,200" */
+export function formatUsdRange(range: { min: number; max: number }): string {
+  return range.min === range.max
+    ? formatUsd(Math.round(range.min))
+    : `${formatUsd(Math.round(range.min))}–${formatUsd(Math.round(range.max))}`;
+}
