@@ -180,3 +180,15 @@ export const serviceRecordSchema = z.object({
   notes: z.string().optional(),
 });
 export type ServiceRecord = z.infer<typeof serviceRecordSchema>;
+
+// ---------------------------------------------------------------------------
+// Odometer readings
+// ---------------------------------------------------------------------------
+
+/** One odometer reading the owner typed in (e.g. from the Home page mileage box). */
+export const mileageReadingSchema = z.object({
+  id: z.string(),
+  date: isoDate,
+  mileage: miles,
+});
+export type MileageReading = z.infer<typeof mileageReadingSchema>;
