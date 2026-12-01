@@ -7,7 +7,7 @@
  *  - The cabin is a second, narrower silhouette in tinted glass.
  *  - Hood, trunk lid and each door are separate panels inside a "hinge" group
  *    whose origin sits on the real hinge line, so opening one is just rotating
- *    that group (used by the interactive garage in step 9).
+ *    that group (used by the interactive garage in step 10).
  *
  * Units are metres. +x points to the front, +y up, +z to the car's right side.
  */

@@ -1,7 +1,7 @@
 /**
  * The "parts contract" shared by every 3D car (built-in shape or .glb).
  * The viewer only talks in these names, so a detailed model can replace the
- * simple one without changing the page. See docs/ROADMAP.md, step 9.
+ * simple one without changing the page. See docs/ROADMAP.md, step 10.
  */
 export const OPENABLE_PARTS = [
   'hood',

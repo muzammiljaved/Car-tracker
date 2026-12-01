@@ -18,7 +18,7 @@ Put a downloaded `.glb` file here to replace the built-in car shape.
 The viewer scales the model to a real car's length and puts it on the ground automatically.
 If the file can't be loaded, the built-in shape is shown instead.
 
-## Opening parts (planned, step 9)
+## Opening parts (planned, step 10)
 
 To open the hood, trunk and doors, the model needs them as **separate named parts** (nodes).
 Their names will be mapped in a per-model `3d.json`. A model that is one solid piece still

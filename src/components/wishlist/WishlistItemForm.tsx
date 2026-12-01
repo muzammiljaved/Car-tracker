@@ -59,7 +59,7 @@ export function WishlistItemForm({
       createdDate: item?.createdDate ?? todayIso(),
       photoUrl: photoUrl.trim() || undefined,
       placement: placement || undefined,
-      effect: item?.effect, // edited in the 3D garage (step 9)
+      effect: item?.effect, // edited in the 3D garage (step 10)
     };
 
     // Same schema the storage layer uses, so the form and the saved data agree.

@@ -260,7 +260,7 @@ export const WISHLIST_CATEGORIES = {
 } as const;
 export type WishlistCategory = keyof typeof WISHLIST_CATEGORIES;
 
-/** Named spots on the car where a mod's 3D hotspot appears (step 9). */
+/** Named spots on the car where a mod's 3D hotspot appears (step 10). */
 export const CAR_PLACEMENTS = {
   'exterior-front': 'Front of car',
   'exterior-rear': 'Rear of car',
@@ -287,7 +287,7 @@ export const wishlistItemSchema = z.object({
   boughtDate: isoDate.optional(),
   installedDate: isoDate.optional(),
   createdDate: isoDate,
-  // --- For the interactive 3D garage (step 9) ---
+  // --- For the interactive 3D garage (step 10) ---
   photoUrl: webUrl.optional(),
   placement: z.enum(Object.keys(CAR_PLACEMENTS) as [CarPlacement, ...CarPlacement[]]).optional(),
   effect: z
