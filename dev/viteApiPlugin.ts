@@ -43,7 +43,9 @@ export function apiDevServer(): Plugin {
         if (!/^[a-z-]+$/.test(name) || !existsSync(file)) {
           res.statusCode = 404;
           res.setHeader('Content-Type', 'application/json');
-          return res.end(JSON.stringify({ error: { code: 'bad-request', message: 'No such API' } }));
+          return res.end(
+            JSON.stringify({ error: { code: 'bad-request', message: 'No such API' } }),
+          );
         }
 
         try {
