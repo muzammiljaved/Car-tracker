@@ -2,21 +2,59 @@
 
 ## Build order
 
-| Step | Section                                                        | Status  |
-| ---- | -------------------------------------------------------------- | ------- |
-| 1    | Project setup, app shell, phone layout                         | ✅ Done |
-| 2    | Car config files, data schemas, due/overdue calculator + tests | ✅ Done |
-| 3    | Storage layer (repository pattern over localStorage)           | ✅ Done |
-| 4    | Maintenance page: service log, due list, editable intervals    | Next    |
-| 5    | Home page: 3D car, mileage input, due-soon / overdue panels    |         |
-| 6    | Wishlist: grouped items, bought checkbox, running totals       |         |
-| 7    | AI helper: serverless function + chat (estimates only)         |         |
-| 8    | Finances: expense log, week/month/year totals, charts          |         |
-| 9    | **Interactive 3D garage** (below)                              | Planned |
-| 10   | README with screenshots, deploy to Vercel                      |         |
+| Step | Section                                                                               | Status      |
+| ---- | ------------------------------------------------------------------------------------- | ----------- |
+| 1    | Project setup, app shell, phone layout                                                | ✅ Done     |
+| 2    | Car config files, data schemas, due/overdue calculator + tests                        | ✅ Done     |
+| 3    | Storage layer (repository pattern over localStorage)                                  | ✅ Done     |
+| 4    | Maintenance page: service log, due list, editable intervals, invoice review form (UI) | In progress |
+| 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           |             |
+| 6    | Wishlist: grouped items, bought checkbox, running totals                              |             |
+| 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  |             |
+| 8    | Finances: expense log, week/month/year totals, charts                                 |             |
+| 9    | **Interactive 3D garage** (below)                                                     | Planned     |
+| 10   | README with screenshots, deploy to Vercel                                             |             |
 
 Step 9 starts only once steps 3–8 work. It changes how the car looks and
 feels but adds no new kind of data, so the core features shouldn't wait on it.
+
+## Invoice photo reading ("Add from photo")
+
+Upload a photo of a service invoice. AI reads it and **fills in the "Log a visit" form for
+review**. Nothing is saved until you check it and press Save.
+
+### What gets pulled out
+
+- Date and mileage
+- Services performed, each matched to a service type (oil change, tire rotation, ...) with its cost
+- Total cost
+- **Recommended but not performed** items (e.g. "engine air filter recommended"), saved as open
+  recommendations you can later mark done or dismiss
+
+### Safety checks before saving
+
+Shown as warnings in the form. They work the same for typed and AI-filled entries.
+
+- Mileage **lower than an earlier record** (e.g. the Nov 4 invoice that printed 20,029 mi)
+- Mileage **identical to an earlier visit** (an invoice reusing an old odometer reading)
+- Date in the future
+- A service of the same type already logged on the same date (possible duplicate)
+
+### Privacy
+
+- The photo is sent once to the serverless function, read, and **never stored**: not in
+  localStorage, not on the server, not in the repo.
+- The form has fields for service data only. There is nowhere to put a name, address,
+  phone number or VIN.
+- The AI is told to ignore personal details. As a second layer, notes go through a scrubber
+  that removes anything shaped like a VIN, phone number or email before the form is filled.
+
+### Split across steps
+
+| Step | Part                                                                                                                                                                                         |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4    | Visit form with several service lines, recommendations and mileage/date warnings. "Add from photo" button and upload picker in place, marked "coming soon". Form accepts a pre-filled draft. |
+| 7    | `/api/read-invoice` serverless function (vision model), returns a validated draft. PII scrubber. Loading and error states. Wire the button to fill the form.                                 |
 
 ## Step 9: Interactive 3D garage
 
