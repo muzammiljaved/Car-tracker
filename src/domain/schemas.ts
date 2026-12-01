@@ -164,7 +164,11 @@ export const vehicleSchema = z.object({
   /** Items the owner counts as done by other services, keyed by schedule item id. */
   assumedCoverage: z.record(assumedCoverageSchema).default({}),
   /** Path to a .glb model in /public, or null to use the built-in 3D shape. */
-  model3d: z.object({ glbUrl: z.string().nullable() }),
+  model3d: z.object({
+    glbUrl: z.string().nullable(),
+    /** Degrees to turn the model if its front doesn't face the default direction. */
+    rotationYDeg: z.number().optional(),
+  }),
   notes: z.array(vehicleNoteSchema),
 });
 export type Vehicle = z.infer<typeof vehicleSchema>;
