@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getVehicleConfig } from '@/data';
 import type { VisitDraft } from './schemas';
-import { checkVisit, visitToRecords } from './visit';
+import { checkVisit, groupIntoVisits, visitToRecords, visitTotal } from './visit';
 
 const { seedHistory } = getVehicleConfig('my-elantra');
 const existing = {
@@ -92,5 +92,30 @@ describe('visitToRecords', () => {
         status: 'open',
       },
     ]);
+  });
+});
+
+describe('groupIntoVisits', () => {
+  it('groups the seed history into visits, newest first', () => {
+    const visits = groupIntoVisits(seedHistory);
+    expect(visits.map((v) => v.date)).toEqual([
+      '2026-11-04',
+      '2026-08-08',
+      '2026-06-08',
+      '2026-06-08', // dealer visit + DIY cabin filter
+      '2026-03-09',
+    ]);
+    expect(visits[0].records).toHaveLength(4);
+  });
+
+  it('keeps a DIY job on the same day as a dealer visit separate', () => {
+    const june = groupIntoVisits(seedHistory).filter((v) => v.date === '2026-06-08');
+    expect(june.map((v) => v.provider).sort()).toEqual(['dealer', 'diy']);
+  });
+
+  it('totals known costs and reports null only when nothing has a cost', () => {
+    const diy = groupIntoVisits(seedHistory).find((v) => v.provider === 'diy')!;
+    expect(visitTotal(diy.records)).toBeNull();
+    expect(visitTotal(groupIntoVisits(seedHistory)[0].records)).toBe(0);
   });
 });

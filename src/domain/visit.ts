@@ -102,3 +102,39 @@ export function visitToRecords(draft: VisitDraft): {
     })),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Grouping the service log back into visits (one invoice each)
+// ---------------------------------------------------------------------------
+
+export interface Visit {
+  key: string;
+  date: string;
+  mileage: number;
+  provider: ServiceRecord['provider'];
+  records: ServiceRecord[];
+}
+
+/** Records from the same day, mileage and provider form one visit (one invoice). */
+export function groupIntoVisits(records: ServiceRecord[]): Visit[] {
+  const visits = new Map<string, Visit>();
+  for (const record of records) {
+    const key = `${record.date}|${record.mileage}|${record.provider}`;
+    const visit = visits.get(key) ?? {
+      key,
+      date: record.date,
+      mileage: record.mileage,
+      provider: record.provider,
+      records: [],
+    };
+    visit.records.push(record);
+    visits.set(key, visit);
+  }
+  return [...visits.values()].sort((a, b) => b.date.localeCompare(a.date) || b.mileage - a.mileage);
+}
+
+/** Sum of known costs; "Not recorded" only if nothing in the visit has a cost. */
+export function visitTotal(records: ServiceRecord[]): number | null {
+  const known = records.filter((r) => r.costUsd !== null);
+  return known.length === 0 ? null : known.reduce((sum, r) => sum + r.costUsd!, 0);
+}
