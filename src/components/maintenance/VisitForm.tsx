@@ -36,6 +36,8 @@ interface VisitFormProps {
   initial?: Partial<VisitDraft>;
   /** Shows a "check every field" banner when the values came from AI. */
   prefilledFromPhoto?: boolean;
+  /** Things the AI couldn't read, shown so the owner knows what to fill in. */
+  notices?: string[];
   onClose: () => void;
 }
 
@@ -43,7 +45,12 @@ interface VisitFormProps {
  * Log one visit to the dealer/shop (or a DIY job): several services at once,
  * plus anything recommended but not done. Nothing is saved until "Save visit".
  */
-export function VisitForm({ initial, prefilledFromPhoto = false, onClose }: VisitFormProps) {
+export function VisitForm({
+  initial,
+  prefilledFromPhoto = false,
+  notices = [],
+  onClose,
+}: VisitFormProps) {
   const serviceLog = useServiceLog();
   const { readings } = useMileage();
   const recs = useRecommendations();
@@ -153,10 +160,19 @@ export function VisitForm({ initial, prefilledFromPhoto = false, onClose }: Visi
     >
       <div className="space-y-6">
         {prefilledFromPhoto && (
-          <p className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-sm text-sky-200">
-            Filled in from your invoice photo. Check every field before saving. The photo itself is
-            not saved.
-          </p>
+          <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-sm text-sky-200">
+            <p>
+              Filled in from your invoice photo by AI. <strong>Check every field</strong> against
+              the invoice before saving. The photo itself is not saved.
+            </p>
+            {notices.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1 pl-5">
+                {notices.map((notice) => (
+                  <li key={notice}>{notice}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
 
         <fieldset className="grid gap-4 sm:grid-cols-3">

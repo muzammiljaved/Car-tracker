@@ -10,6 +10,7 @@ import { ServiceHistory } from '@/components/maintenance/ServiceHistory';
 import { VisitForm } from '@/components/maintenance/VisitForm';
 import { todayIso } from '@/domain/dates';
 import { formatMiles } from '@/domain/format';
+import type { InvoiceReadResponse } from '@/domain/aiContract';
 import type { ItemStatus } from '@/domain/maintenance';
 import type { ServiceRecord } from '@/domain/schemas';
 import {
@@ -23,7 +24,7 @@ import {
 /** Which dialog is open. Only one at a time. */
 type Dialog =
   | { kind: 'none' }
-  | { kind: 'log-visit' }
+  | { kind: 'log-visit'; fromPhoto?: InvoiceReadResponse }
   | { kind: 'photo' }
   | { kind: 'edit-record'; record: ServiceRecord }
   | { kind: 'edit-interval'; itemId: string };
@@ -110,9 +111,20 @@ export default function MaintenancePage() {
         />
       </section>
 
-      {dialog.kind === 'log-visit' && <VisitForm onClose={close} />}
+      {dialog.kind === 'log-visit' && (
+        <VisitForm
+          initial={dialog.fromPhoto?.draft}
+          prefilledFromPhoto={!!dialog.fromPhoto}
+          notices={dialog.fromPhoto?.notes}
+          onClose={close}
+        />
+      )}
       {dialog.kind === 'photo' && (
-        <PhotoImport onClose={close} onFillByHand={() => setDialog({ kind: 'log-visit' })} />
+        <PhotoImport
+          onClose={close}
+          onFillByHand={() => setDialog({ kind: 'log-visit' })}
+          onRead={(result) => setDialog({ kind: 'log-visit', fromPhoto: result })}
+        />
       )}
       {dialog.kind === 'edit-record' && <EditRecordModal record={dialog.record} onClose={close} />}
       {dialog.kind === 'edit-interval' && (
