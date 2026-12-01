@@ -9,8 +9,8 @@
 | 3    | Storage layer (repository pattern over localStorage)                                  | ✅ Done |
 | 4    | Maintenance page: service log, due list, editable intervals, invoice review form (UI) | ✅ Done |
 | 5    | Home page: 3D car, mileage input, due-soon / overdue panels                           | ✅ Done |
-| 6    | Wishlist: grouped items, bought checkbox, running totals                              | Next    |
-| 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  |         |
+| 6    | Wishlist: grouped items, bought checkbox, running totals                              | ✅ Done |
+| 7    | AI: serverless function, mod advisor chat, **invoice photo reading**                  | Next    |
 | 8    | Finances: expense log, week/month/year totals, charts                                 |         |
 | 9    | **Interactive 3D garage** (below)                                                     | Planned |
 | 10   | README with screenshots, deploy to Vercel                                             |         |
@@ -114,7 +114,7 @@ with its node names, and set `model3d.glbUrl` on the vehicle. No component chang
 | Step | Groundwork                                                                                                           |
 | ---- | -------------------------------------------------------------------------------------------------------------------- |
 | 5 ✅ | Simple car built from named, hinged parts (hood, trunk, 4 doors) with an `open` prop; camera controls in `CarViewer` |
-| 6    | Wishlist schema includes `status`, `installedDate`, `photoUrl`, `placement`, `effect`                                |
+| 6 ✅ | Wishlist schema includes `status`, `installedDate`, `photoUrl`, `placement`, `effect`                                |
 
 ### Likely libraries
 
